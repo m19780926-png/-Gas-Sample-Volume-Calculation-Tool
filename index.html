@@ -917,6 +917,7 @@ input, select {
                 type="radio"
                 name="ma420Direction"
                 value="concToMa"
+                checked
                 onchange="changeMa420Direction()"
             >
             濃度 → 電流
@@ -926,7 +927,6 @@ input, select {
                 type="radio"
                 name="ma420Direction"
                 value="maToConc"
-                checked
                 onchange="changeMa420Direction()"
             >
             電流 → 濃度
@@ -934,14 +934,14 @@ input, select {
     </div>
 
     <!-- 第1入力（方向で切替） -->
-    <label for="ma420Current"><span id="ma420FirstLabel">現在の電流値（mA）</span></label>
+    <label for="ma420Current"><span id="ma420FirstLabel">調整ガス濃度</span></label>
 
     <input
         type="number"
         id="ma420Current"
         inputmode="decimal"
         step="any"
-        placeholder="例：12.0"
+        placeholder="例：50"
     >
 
     <!-- フルスケール濃度 -->
