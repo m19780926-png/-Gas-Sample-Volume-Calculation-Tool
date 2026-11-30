@@ -916,20 +916,20 @@ input, select {
             <input
                 type="radio"
                 name="ma420Direction"
-                value="maToConc"
-                checked
+                value="concToMa"
                 onchange="changeMa420Direction()"
             >
-            電流 → 濃度
+            濃度 → 電流
         </label>
         <label class="radio-label">
             <input
                 type="radio"
                 name="ma420Direction"
-                value="concToMa"
+                value="maToConc"
+                checked
                 onchange="changeMa420Direction()"
             >
-            濃度 → 電流
+            電流 → 濃度
         </label>
     </div>
 
@@ -2392,7 +2392,7 @@ function changeMa420Direction() {
 
     if (dir === "concToMa") {
 
-        label.textContent = "現在のガス濃度";
+        label.textContent = "調整ガス濃度";
 
         input.placeholder = "例：50";
 
@@ -2484,7 +2484,7 @@ function calcMa420() {
         // 濃度 → 電流
         if (isNaN(value)) {
 
-            showError("現在のガス濃度を入力してください。");
+            showError("調整ガス濃度を入力してください。");
 
             return;
         }
