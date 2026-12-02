@@ -10,6 +10,7 @@
 <link rel="manifest" href="manifest.json">
 
 <meta name="theme-color" content="#0a1120">
+<script>try { if (localStorage.getItem("gas-theme") === "light") document.documentElement.setAttribute("data-theme", "light"); } catch (e) {}</script>
 
 <style>
 
@@ -327,6 +328,165 @@ input, select {
     z-index: 1000;
 }
 
+/* ▼ テーマ切り替えスイッチ */
+.head-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 6px;
+}
+
+.theme-switch {
+    display: inline-flex;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 3px;
+    gap: 3px;
+}
+
+.theme-btn {
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 6px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.theme-btn.on {
+    background: #38bdf8;
+    color: #082f49;
+}
+
+html[data-theme="light"] .theme-switch {
+    background: #e2e8f0;
+    border-color: #cbd5e1;
+}
+
+html[data-theme="light"] .theme-btn {
+    color: #64748b;
+}
+
+html[data-theme="light"] .theme-btn.on {
+    background: #ffffff;
+    color: #1e293b;
+    box-shadow: 0 1px 3px rgba(0,0,0,.18);
+}
+
+/* ▼ ライトテーマ */
+html[data-theme="light"] {
+    color-scheme: light;
+}
+
+html[data-theme="light"] body {
+    background: linear-gradient(180deg, #f8fafc, #eef2f5 60%, #f8fafc);
+    color: #1e293b;
+}
+
+html[data-theme="light"] .app-card {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="light"] h2 {
+    background: linear-gradient(90deg, #0284c7, #0369a1 45%, #0d9488);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+html[data-theme="light"] label {
+    color: #334155;
+}
+
+html[data-theme="light"] input,
+html[data-theme="light"] select {
+    background: #ffffff;
+    border-color: #94a3b8;
+    color: #1e293b;
+}
+
+html[data-theme="light"] .back-btn {
+    background: #e8edf3;
+    color: #334155;
+    border-color: #94a3b8;
+}
+
+html[data-theme="light"] .result {
+    color: #0284c7;
+}
+
+html[data-theme="light"] .result span {
+    color: #475569 !important;
+}
+
+html[data-theme="light"] .formula-card {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+}
+
+html[data-theme="light"] .fraction .top {
+    border-bottom-color: #64748b;
+}
+
+html[data-theme="light"] .tab-btn {
+    background: #eef2f7;
+    color: #64748b;
+    border-color: #cbd5e1;
+}
+
+html[data-theme="light"] .tab-btn.active {
+    background: #e0f2fe;
+    color: #0369a1;
+    border-color: #0284c7;
+}
+
+html[data-theme="light"] .lel-table th {
+    background: #e2e8f0;
+    color: #1e293b;
+    border-bottom-color: #94a3b8;
+}
+
+html[data-theme="light"] .lel-table td {
+    border-bottom-color: #e2e8f0;
+    color: #334155;
+}
+
+html[data-theme="light"] .warning-note {
+    color: #b91c1c;
+}
+
+html[data-theme="light"] .radio-label {
+    background: #ffffff;
+    border-color: #94a3b8;
+    color: #334155;
+}
+
+html[data-theme="light"] .radio-label:has(input:checked) {
+    background: #d1fae5;
+    border-color: #10b981;
+    color: #065f46;
+}
+
+html[data-theme="light"] #ma420Gauge > div:first-child {
+    color: #475569 !important;
+}
+
+html[data-theme="light"] #ma420Track {
+    background: #e2e8f0 !important;
+    border-color: #94a3b8 !important;
+}
+
+html[data-theme="light"] #ma420Bar {
+    background: #0284c7 !important;
+}
+
+html[data-theme="light"] #ma420Pct {
+    color: #0284c7 !important;
+}
+
 
     
     
@@ -345,6 +505,13 @@ input, select {
      ======================================== -->
 
 <div id="tabHeader">
+
+    <div class="head-row">
+        <div class="theme-switch" role="group" aria-label="テーマ切り替え">
+            <button type="button" id="themeLightBtn" class="theme-btn">ライト</button>
+            <button type="button" id="themeDarkBtn" class="theme-btn">ダーク</button>
+        </div>
+    </div>
 
     <h2>採取量計算ツール</h2>
 
@@ -978,7 +1145,7 @@ input, select {
         <div style="font-size:14px; color:#94a3b8; margin-bottom:6px;">
             電流の位置（4mA=0% 〜 20mA=100%）
         </div>
-        <div style="height:16px; background:#0b1526; border:1px solid #334155; border-radius:8px; overflow:hidden;">
+        <div id="ma420Track" style="height:16px; background:#0b1526; border:1px solid #334155; border-radius:8px; overflow:hidden;">
             <div id="ma420Bar" style="height:100%; width:0%; background:#0e7490;"></div>
         </div>
         <div id="ma420Pct" style="text-align:center; color:#38bdf8; font-weight:bold; margin-top:6px;"></div>
@@ -2669,6 +2836,26 @@ function clearLELConversionInputs(){
 
 
     
+
+
+// ▼ テーマ切り替え（ライト/ダーク）
+function setGasTheme(t) {
+    if (t === "light") document.documentElement.setAttribute("data-theme", "light");
+    else document.documentElement.removeAttribute("data-theme");
+    try { localStorage.setItem("gas-theme", t); } catch (e) {}
+    var lb = document.getElementById("themeLightBtn"), db = document.getElementById("themeDarkBtn");
+    if (lb && db) { lb.classList.toggle("on", t === "light"); db.classList.toggle("on", t !== "light"); }
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute("content", t === "light" ? "#f3f5f7" : "#0a1120");
+}
+(function () {
+    var cur = "dark";
+    try { if (localStorage.getItem("gas-theme") === "light") cur = "light"; } catch (e) {}
+    setGasTheme(cur);
+    var lb = document.getElementById("themeLightBtn"), db = document.getElementById("themeDarkBtn");
+    if (lb) lb.addEventListener("click", function () { setGasTheme("light"); });
+    if (db) db.addEventListener("click", function () { setGasTheme("dark"); });
+})();
 
 </script>
 
