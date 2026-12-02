@@ -1,4 +1,4 @@
-const CACHE_NAME = "gas-tool-cache-v7";
+const CACHE_NAME = "gas-tool-cache-v8";
 
 const urlsToCache = [
   "./",
