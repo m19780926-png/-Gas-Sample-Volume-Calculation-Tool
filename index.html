@@ -329,10 +329,20 @@ input, select {
 }
 
 /* ▼ テーマ切り替えスイッチ */
-.head-row {
+#tabHeader .head-row {
     display: flex;
-    justify-content: flex-end;
-    margin-bottom: 6px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+#tabHeader .head-row h2 {
+    text-align: left;
+    margin-bottom: 0;
+    white-space: nowrap;
+    font-size: clamp(20px, 6vw, 30px);
 }
 
 .theme-switch {
@@ -507,13 +517,12 @@ html[data-theme="light"] #ma420Pct {
 <div id="tabHeader">
 
     <div class="head-row">
+        <h2>採取量計算ツール</h2>
         <div class="theme-switch" role="group" aria-label="テーマ切り替え">
             <button type="button" id="themeLightBtn" class="theme-btn">ライト</button>
             <button type="button" id="themeDarkBtn" class="theme-btn">ダーク</button>
         </div>
     </div>
-
-    <h2>採取量計算ツール</h2>
 
  <!-- ▼ 注意書き -->
     <div class="warning-note">
