@@ -331,9 +331,8 @@ input, select {
 /* ▼ テーマ切り替えスイッチ */
 #tabHeader .head-row {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
-    flex-wrap: wrap;
     gap: 8px;
     margin-bottom: 24px;
 }
@@ -341,8 +340,8 @@ input, select {
 #tabHeader .head-row h2 {
     text-align: left;
     margin-bottom: 0;
-    white-space: nowrap;
-    font-size: clamp(20px, 6vw, 30px);
+    flex: 1;
+    min-width: 0;
 }
 
 .theme-switch {
